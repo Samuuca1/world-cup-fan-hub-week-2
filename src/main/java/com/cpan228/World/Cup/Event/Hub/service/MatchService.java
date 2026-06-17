@@ -1,23 +1,20 @@
 package com.cpan228.World.Cup.Event.Hub.service;
 
-
-import com.cpan228.World.Cup.Event.Hub.model.Match;
 import java.time.LocalDateTime;
-import lombok.Getter;
-import org.springframework.stereotype.Service;
-
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+import com.cpan228.World.Cup.Event.Hub.model.Match;
+
 @Service
-@Getter
 public class MatchService {
 
     private List<Match> matchList = new ArrayList<>();
     private long matchId = 1;
 
     public MatchService(TeamService teamService) {
-        // Add 3 default opening games of 2026 World Cup
         Match match1 = new Match();
         match1.setHomeTeam(teamService.getTeamById(1L)); // USA
         match1.setAwayTeam(teamService.getTeamById(2L)); // Canada
@@ -37,17 +34,31 @@ public class MatchService {
         addMatch(match3);
     }
 
-    public void addMatch(Match match){
-
+    public void addMatch(Match match) {
         match.setId(matchId++);
-        if(match.getStatus() == null || match.getStatus().isEmpty())
+
+        if (match.getStatus() == null || match.getStatus().isEmpty()) {
             match.setStatus("SCHEDULED");
+        }
 
         matchList.add(match);
-
     }
 
+    public List<Match> getMatchList() {
+        return matchList;
+    }
 
+    public Match getMatchById(Long id) {
+        if (id == null) {
+            return null;
+        }
 
+        for (Match match : matchList) {
+            if (match.getId().equals(id)) {
+                return match;
+            }
+        }
 
+        return null;
+    }
 }

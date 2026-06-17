@@ -93,4 +93,9 @@ public class TeamService {
         }
         return null;
     }
+    
+    public java.util.List<Team> getTeams() {
+    return teams;
+    }
+
 }
